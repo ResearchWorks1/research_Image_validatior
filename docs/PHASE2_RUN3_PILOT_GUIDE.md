@@ -1,5 +1,10 @@
 # Phase 2 run 3 pilot: step-by-step (free Colab T4 + free Google Drive)
 
+> **Public clone note:** This is a historical runbook for the original research
+> environment. The referenced Colab package, generated manifests, and prior
+> Drive data are not included. See [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md)
+> before attempting a run.
+
 **This runs the 240-photo pilot only.**
 * The notebooks refuse full generation (`PILOT_ONLY = True` is enforced).
 * No training. The frozen test split, labels and thresholds are not changed.

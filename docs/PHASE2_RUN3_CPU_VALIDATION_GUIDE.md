@@ -1,5 +1,10 @@
 # Phase 2 run 3: CPU scientific validation of the F2 pilot
 
+> **Public clone note:** This is a historical runbook for the original research
+> environment. The referenced Colab package, generated manifests, and prior
+> Drive data are not included. See [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md)
+> before attempting a run.
+
 **Written 2026-11-24, after the v10 GPU pilot completed (R3-D25).**
 * Nothing in this step generates images, resets a generator, or changes a split, label, prompt, seed, threshold, resolution or the frozen test split.
 * No Phase 3 training.

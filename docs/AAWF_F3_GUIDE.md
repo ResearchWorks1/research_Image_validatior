@@ -1,5 +1,10 @@
 # AAWF-F3 guide: laptop dry run and approval-gated stages (implementation preparation, 2026-11-30)
 
+> **Public clone note:** This guide's dry run and experiments require local
+> research data and generated resources that are not included. It is not a
+> standalone fresh-clone procedure; see
+> [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md).
+
 **Design:** `docs/AAWF_F3_DEGRADATION_AWARE_DESIGN.md` (v5). **Package:** `experiments/aawf_f3/dist/aawf_f3_package.zip` (sha256 in `aawf_f3_package.sha256`).
 
 ## Stages

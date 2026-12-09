@@ -1,5 +1,11 @@
 # AAWF-F2 robustness-constrained fusion (primary): how to run it on Colab (CPU)
 
+> **Public clone note:** This is a historical runbook for the original research
+> environment, not a standalone fresh-clone procedure. The referenced package,
+> Drive inputs, and generated manifests are not included. See
+> [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md) for what can be run from this
+> repository.
+
 * Exploratory, on development data.
 * No new images and no new feature extraction: the AAWF-F1 feature store is used **read-only**.
 * Unchanged: CP2 and Phase 3 NOT APPROVED; the F2 gate stays 0.65.

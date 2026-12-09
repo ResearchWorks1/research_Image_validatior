@@ -1,5 +1,11 @@
 # AAWF-F1 adaptive fusion pilot (primary): how to run it on Colab (CPU)
 
+> **Public clone note:** This is a historical runbook for the original research
+> environment, not a standalone fresh-clone procedure. The referenced package,
+> Drive inputs, and generated manifests are not included. See
+> [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md) for what can be run from this
+> repository.
+
 * Exploratory pilot. Global AI-generation detection only, with **no partial-edit claim**.
 * Unchanged: CP2 and Phase 3 NOT APPROVED; the F2 gate stays 0.65.
 * Design: `docs/AAWF_FUSION_PILOT_DESIGN.md` (v2 + §11 final corrections).

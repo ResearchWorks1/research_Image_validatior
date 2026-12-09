@@ -24,6 +24,14 @@ not a detection result**. CIFAKE results are benchmark-specific and do not
 generalize to real-world photos; see
 [`reports/VERIFICATION_cifake_v1.md`](reports/VERIFICATION_cifake_v1.md).
 
+## Start here: setup and reproducibility
+
+For a fresh clone, Python setup, runnable checks, and an honest account of what
+can and cannot be reproduced from this public repository, see
+[`docs/RUNNING_RESEARCH.md`](docs/RUNNING_RESEARCH.md). The synthetic self-test
+and Phase 2 unit tests run from the clone; complete Phase 2 experiments need
+separately approved datasets and generated resources that are not published.
+
 ## Run the self-test (CPU, no downloads)
 ```bash
 .venv\Scripts\python.exe -m ai_detection_module.selftest
@@ -90,7 +98,10 @@ evaluation and limitations are documented in
 Raw datasets, model weights, caches, and license- or restriction-unreviewed
 experiment manifests are intentionally excluded. Some Phase 2 data-engineering
 tools require those inputs; obtain them only from approved sources and verify
-their terms before use or redistribution.
+their terms before use or redistribution. Historical experiment runbooks may
+refer to local packages and data stores that are not part of this clone; check
+the availability notes in [`docs/RUNNING_RESEARCH.md`](docs/RUNNING_RESEARCH.md)
+before following them.
 
 ## Research constraints (enforced in code)
 - Outputs are indicators, never proof of AI origin.

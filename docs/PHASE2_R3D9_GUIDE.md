@@ -1,5 +1,11 @@
 # R3-D9 aligned-pair pilot: how to run it on Colab (CPU)
 
+> **Public clone note:** This is a historical runbook for the original research
+> environment, not a standalone fresh-clone procedure. The referenced package,
+> Drive inputs, and generated manifests are not included. See
+> [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md) for what can be run from this
+> repository.
+
 * Exploratory pilot: read-only for all existing data. No image generation, and no change to the F2 gate (0.65), the splits or the evidence.
 * CP2 and Phase 3 are not approved.
 * Design: `docs/PHASE2_R3D9_ALIGNED_PAIR_DESIGN.md` (v2).
