@@ -1,0 +1,134 @@
+{
+ "approved_by_user": "2026-11-26 (design v2 + final corrections)",
+ "classifier": "crop rows; Pipeline(StandardScaler, LogisticRegression(C, class_weight='balanced', max_iter=5000)); C by inner grouped 4-fold CV (image-level AUC; ties -> smaller C) inside outer grouped 5-fold CV; folds = rank of sha256('r3d10a|<salt>|<group>') mod k",
+ "conditions": {
+  "noise": "additive iid Gaussian sigma {2, 4} grey levels (0-255), per pixel and channel, float64, rint, clip [0, 255]; rng = default_rng(seed_of('r3d10a_noise', group, condition)): the SAME field for every type of a photo; exploratory only, loader.AugConfig unchanged",
+  "order": "blur -> resample -> noise -> jpeg",
+  "reserved_refused": [
+   "blur sigma >= 1.0",
+   "webp",
+   "social chains"
+  ]
+ },
+ "criteria": {
+  "L1": {
+   "min_auc": 0.75,
+   "min_ci_lower": 0.65
+  },
+  "L2": {
+   "max_blur_fpr_increase": 0.1,
+   "max_kernel_control_auc": 0.6,
+   "min_auc_matched": 0.7,
+   "min_auc_original_on_matched": 0.6,
+   "min_ci_lower_matched": 0.55,
+   "min_matchable_photos": 80
+  },
+  "L3": {
+   "min_auc": 0.7,
+   "min_ci_lower": 0.55
+  },
+  "L4": {
+   "max_fpr": 0.1,
+   "min_auc": 0.75,
+   "min_ci_lower": 0.6,
+   "min_tpr": 0.4
+  },
+  "L5": {
+   "min_decoder_auc": 0.65,
+   "min_family_auc": 0.6
+  },
+  "L6": {
+   "max_abs_fpr": 0.15,
+   "max_fpr_increase": 0.1,
+   "min_auc": 0.65
+  },
+  "L7": {
+   "alpha": 0.01,
+   "n_permutations": 999
+  },
+  "L8": {
+   "max_d8_excess": 0.05
+  }
+ },
+ "criteria_text": {
+  "L1": "M1 (A1 vs V, L1) AUC >= 0.75 and photo-bootstrap CI lower >= 0.65",
+  "L2": "M2b (matched pairs) AUC >= 0.70, CI lower >= 0.55; M2a (L1 model on matched pairs) AUC >= 0.60; M3 FPR increase (A1b vs A1 at tau) <= 0.10; M2c kernel control AUC <= 0.60 (else INCONCLUSIVE); >= 80 matchable photos (else INCONCLUSIVE); unmatched photos, matching rates and selection-bias comparisons reported",
+  "L3": "M4 at L2 (Vn): AUC >= 0.70 and CI lower >= 0.55 (L2g reported)",
+  "L4": "M5 at L1 on PixArt + SD3.5 photos: A1 vs F_e1 AUC >= 0.75, CI lower >= 0.60, TPR at tau >= 0.40 and absolute FPR (A1) at tau <= 0.10; SDXL reported separately (resampled), never required",
+  "L5": "M6: held-out-decoder A1-vs-V AUC >= 0.65 for each of SDXL, PixArt, SD3.5; M6f: both architecture-family directions >= 0.60",
+  "L6": "M7: each of 8 approved conditions: A1-vs-V AUC >= 0.65, FPR increase on A1 <= 0.10, absolute FPR <= 0.15",
+  "L7": "observed L1 statistic beats the grouped permutation null: p <= 0.01",
+  "L8": "AUC(D8 alone) - AUC(LL) <= 0.05 at L1 (diagnostic evidence only; never proof of JPEG independence)"
+ },
+ "data": {
+  "C": "28 validation photos: EXPLORATORY SECOND LOOK ONLY (seen in R3-D9)",
+  "E": "TGIF sd2-fr / sd2-sp (<= 40 each, training split): exploratory, isolated; sdxl-fr and ps-sp never used",
+  "S": "119 training photos (SDXL 46, PixArt 39, SD3.5 34): every fit, selection, threshold and criterion",
+  "T": "28 test candidates: untouched",
+  "X": "55 FLUX photos: exploratory"
+ },
+ "every_seed": "criteria with random crops/views must pass for every seed 0, 1, 2",
+ "experiment": "R3-D10-a low-level forensic trace investigation (SUPPORTING; AAWF-F1 is primary)",
+ "features": {
+  "D8": "DIAGNOSTIC ONLY: 8x8 block-DCT log variances (28 zig-zag coefficients), AC zero fraction, JPEG grid strength, period-8 peaks of the Laplacian residual spectrum",
+  "F1": "log power of the Y 2nd-order residual (4-neighbour Laplacian; the separable KV kernel would null the axis frequencies): 32 radial bins; log peak ratios at 1/2 and 1/4 cycles/pixel (h, v, diagonal). Period 8 excluded",
+  "LL": "primary = R1 + R2 + S1 + F1 + T1; D8 never part of a claim; no data-driven feature selection; fixed bins and kernels",
+  "R1": "residuals of 1st-order (h, v), 2nd-order (h, v) and 3x3 KV kernels per RGB channel: log variance, skewness, kurtosis; KV residual correlations R-G and G-B; luminance KV log variance",
+  "R2": "2nd-order horizontal + vertical residual of Y, q = 1, T = 2, 3rd-order co-occurrences, sign- and reversal-symmetrised, normalised",
+  "S1": "d = x - NN_up(NN_down(x, 2)) at phases (0,0) and (1,1) on Y: mean |d|, std, skewness, kurtosis, 16-bin histogram on [-8, 8]; phase ratios; per-channel std at phase (0,0)",
+  "T1": "32x32 patches: residual log variance, NPR magnitude, gradient energy; CV and IQR across patches; tercile means; rich/poor (top vs bottom gradient tercile) log ratios; correlation of gradient and residual energy",
+  "crops": "4 native-resolution 256x256 crops per image at positions that are multiples of 8, drawn from rng(seed_of('r3d10a', group, seed)), identical for every type of a photo (F_native: independent positions); image score = mean crop logit"
+ },
+ "hypotheses": {
+  "T1": "M1 AUC > 0.5",
+  "T2": "M2b AUC > 0.5",
+  "T3": "M5 (PixArt + SD3.5, L1) A1 vs F_e1 AUC > 0.5",
+  "T4": "M4 (Vn) AUC > 0.5",
+  "test": "one-sided paired photo bootstrap B 2000; p = (1 + #{AUC_b <= 0.5}) / (B + 1); p = max over crop seeds; Holm over 4, alpha 0.05"
+ },
+ "levels": {
+  "L0": "as stored (A vs Vp; A vs F_master; A1 vs Vp): DIAGNOSTIC",
+  "L1": "matched E1 (A1, V, F_e1): PRIMARY",
+  "L1-S": "symmetric smoothness matching: both classes blurred (sigma >= 0.30) to h* = 0.95 x min(hf(A1), hf(V)) and re-encoded E1; sigma = smallest grid value (0.30..0.80, step 0.05) with hf_ratio(E1 output) <= h*; photos not reachable on either side excluded and reported",
+  "L2": "R3-D9 Vn view (native 224 crop + JPEG q U[70,95]); features on the whole 224 view",
+  "L2g": "R3-D9 Vg view (512 tile); 4 quadrant crops",
+  "L3": "approved condition then Vn: blur0.4, blur0.8, jpeg60, jpeg80, down0.5, down0.75, noise2, noise4"
+ },
+ "limitations_documented": [
+  "no lossless authentic images exist: every comparison with a PNG is DIAGNOSTIC ONLY",
+  "SDXL F2 was downscaled (x0.488-0.625, INTER_AREA): its decoder trace is resampled, so SDXL is reported separately and excluded from the primary transfer criterion (L4); SDXL F_native is a diagnostic only",
+  "period-8 measures (D8) share the JPEG grid period: diagnostic evidence only, never proof of JPEG independence"
+ ],
+ "permutation": "L7: statistic = grouped 5-fold OOF AUC of LL at L1 with C fixed to the modal C of M1's outer folds; null = 999 permutations swapping the A1/V labels WITHIN a photo independently with p = 0.5 (grouping and folds unchanged); p = (1 + #{null >= observed}) / (N + 1) (finite-sample correction; resolution 1/(N+1))",
+ "safeguards": [
+  "matched encoding primary; lossless comparisons diagnostic",
+  "source grouping in every fold, bootstrap and permutation",
+  "write-once freeze before C, X and TGIF",
+  "validation and FLUX exploratory second looks only",
+  "test candidates untouched",
+  "reserved conditions refused; TGIF sdxl-fr / ps-sp never used",
+  "AEROBLADE-style follow-up NOT part of this experiment"
+ ],
+ "status": "EXPLORATORY PILOT: no verdict approves a CNN, CP2 or Phase 3, changes the 0.65 F2 gate, or states that a trace is generally useful",
+ "threshold": "tau = 95th percentile (numpy linear) of inner out-of-fold A1 image scores of the outer fold's training photos (5 % FPR operating point)",
+ "types": {
+  "A": "original COCO JPEG",
+  "A1": "E1(dec A), source tables",
+  "A1b": "E1(blur(dec A, 0.8)) smoothness false-positive control",
+  "F_e1": "F2 (E1)",
+  "F_master": "F2 at source geometry (PNG)",
+  "F_native": "F2 native resolution (PNG)",
+  "K_A2": "E1(blur(dec A, sigma_V)) kernel control",
+  "S_A": "E1(blur(dec A, sigma_A))",
+  "S_V": "E1(blur(Vp, sigma_V))",
+  "V": "VAE reconstruction (E1)",
+  "Vp": "VAE reconstruction (lossless PNG)"
+ },
+ "verdict": {
+  "1": "TRACE SUPPORTED (pilot level): L1, L2, L3, L4, L7, L8 pass; qualified as DECODER-DEPENDENT if L5 fails and DEGRADATION-SENSITIVE if L6 fails",
+  "2": "TRACE PARTIAL: L1, L2, L7, L8 pass; L3 and/or L4 fail (named); same qualifiers",
+  "3": "TRACE NOT SUPPORTED otherwise; sub-labels SMOOTHNESS-CONFOUNDED (L1 pass, L2 fail), JPEG-CONFOUNDED (L8 fail), INCONCLUSIVE CONTROL (L2 inconclusive)",
+  "note": "a detected low-level trace does NOT automatically justify a production CNN; no verdict states a trace is generally useful"
+ },
+ "version": "r3d10a_v1"
+}

@@ -1,0 +1,135 @@
+{
+ "approved_by_user": "2026-11-26 (design v1 + final corrections; frozen spec = design sec. 12)",
+ "criteria": {
+  "P1": {
+   "max_dfpr": 0.1,
+   "max_wfpr": 0.1,
+   "min_tpr": 0.5,
+   "min_wauc": 0.75
+  },
+  "P2": {
+   "max_wfpr": 0.15,
+   "min_tpr": 0.5,
+   "min_wauc": 0.75
+  },
+  "P3": {
+   "holm": true,
+   "max_wfpr_excess_ci_upper": 0.02,
+   "min_auc_diff_ci_lower": -0.01,
+   "min_tpr_gain": 0.03
+  },
+  "P4": {
+   "ci_upper_lt": 0.0,
+   "min_wfpr_reduction": 0.05
+  },
+  "P5": {
+   "min_tpr_gain": 0.05
+  },
+  "P6": {
+   "max_class_gap": 0.1,
+   "max_leak": 0.7,
+   "max_leak_ci_upper": 0.75,
+   "max_swap_loss": 0.02,
+   "min_cell_acc": 0.7
+  },
+  "P7": {
+   "max_brier_excess": 0.005,
+   "max_ece_condition": 0.1,
+   "max_ece_pooled": 0.05
+  },
+  "P8": {
+   "max_class_rejection": 0.4,
+   "max_inconclusive": 0.3,
+   "min_conformal_coverage": 0.87,
+   "min_decision_coverage": 0.7,
+   "min_selective_accuracy": 0.95,
+   "risk_conf": 0.95,
+   "risk_target": 0.05
+  }
+ },
+ "data": {
+  "C": "28 validation photos: exploratory second look",
+  "E": "TGIF sd2 illustration only; sdxl-fr / ps-sp excluded",
+  "S": "119 training photos: development data (exploratory)",
+  "T": "28 test candidates: untouched",
+  "X": "55 FLUX: exploratory",
+  "reserved": [
+   "blur sigma >= 1.0",
+   "webp",
+   "social chains"
+  ]
+ },
+ "estimator": {
+  "cells": [
+   "clean",
+   "smoothing",
+   "jpeg",
+   "noise"
+  ],
+  "model": "multinomial LogisticRegression(C=1) on standardised inputs",
+  "not_evaluable": "no eligible variant in some outer fold -> adaptive arms not evaluable",
+  "selection": "leakage (grouped OOF logistic on posteriors, clean A vs F) <= 0.65; max class-balanced macro cell accuracy",
+  "true_cell_priority": "smoothing > noise > jpeg",
+  "variants": {
+   "E1": "17 measurements, A+F",
+   "E2": "A only",
+   "E3": "screened: drop measurements with max(AUC, 1-AUC) > 0.60 clean A vs clean F inside the fold",
+   "E4": "M(x) - M(blur(x, 0.6)), A+F"
+  }
+ },
+ "experiment": "AAWF-F2 robustness-constrained adaptive weighted fusion (primary)",
+ "hypotheses": {
+  "H1": "TPR(RA) > TPR(RF) at ROB10",
+  "H2": "wFPR(RF, ROB10) < wFPR(F1-M5, F1-OP1)",
+  "H3": "TPR(RF) > TPR(R2) at ROB10",
+  "H4": "evaluation leakage < 0.70",
+  "test": "one-sided paired photo bootstrap B 2000 seed 0; p = max over seeds; Holm over 4"
+ },
+ "inputs": {
+  "C_X_E_level0": "frozen R3-D9 models (freeze 042d144c...)",
+  "E4": "measurements of blur(x, sigma 0.6) computed in memory from existing images, identical for both classes; nothing overwritten",
+  "features": "AAWF-F1 stored feature and measurement files (read-only, hash-verified against the F1 review record)",
+  "level0": "F1 code and folds (aawf_f1.fusion.level0_cross / fit_detector); stage 0 requires exact equality with F1 S/zout"
+ },
+ "objectives": {
+  "AN": "f = w2 z2 + w1 min(z1, z2 + kappa), kappa in {0, 1, 2, 4}, NP objective, tie-break smaller kappa",
+  "DRO-A": "per-cell w by coordinate descent on max_c loss with (s, b) of DRO-F, then one (s, b) refit",
+  "DRO-F": "min over grid w and (s, b) (Nelder-Mead from the logistic start) of max_c class-balanced log-loss",
+  "F1-M5S": "simplex grid + unregularised logistic (s, b); condition-equal class-balanced log-loss",
+  "NP": "maximise pooled TPR at tau_ROB(w; alpha) over the simplex grid; tie-break TPR, min-condition TPR, pooled AUC, DINOv2 weight, grid order",
+  "RA": "block-coordinate ascent over cells ['clean', 'smoothing', 'jpeg', 'noise'], <= 5 sweeps, guard 0.005",
+  "grid": {
+   "2": 0.01,
+   "3": 0.02
+  },
+  "note": "discrete-grid optimum, not a continuous optimum"
+ },
+ "safeguards": [
+  "source-grouped nested procedures only",
+  "no tuning on C, X or TGIF",
+  "test candidates untouched",
+  "reserved conditions refused",
+  "write-once freeze before C, X, E",
+  "F2 gate 0.65 unchanged; CP2 / Phase 3 not approved"
+ ],
+ "status": "EXPLORATORY PILOT ON DEVELOPMENT DATA: the 119 training photos influenced earlier design decisions; no verdict approves CP2, Phase 3, deployment or a change of the 0.65 F2 gate; global detection only",
+ "thresholds": {
+  "CELL10": "per estimated cell: max over true conditions within the cell (conditions with < 10 rows use the cell-pooled rule; empty cell -> ROB10)",
+  "F1-OP1": "F1 pooled numpy-linear 95th percentile",
+  "POOL10": "the rule on pooled K_train authentic rows",
+  "ROB05": "max_c tau_c at alpha 0.05 (95th percentile), same weights",
+  "ROB10": "max_c tau_c at alpha 0.10 (= 90th percentile)",
+  "fitting": "inner out-of-fold (cross-fitted) fused scores of the outer-fold training photos",
+  "rule": "AI if f >= tau; per condition k = floor(alpha * n_c); tau_c = nextafter(s_(k+1), +inf) with s sorted descending (at most k training authentic flagged; ties never flagged)"
+ },
+ "verdict": {
+  "0": "ADAPTIVE NOT EVALUABLE WITHOUT LEAKAGE (prefix) if no eligible estimator in some outer fold or P6 leakage fails",
+  "1": "ROBUST ADAPTIVE SUPPORTED: P6, P1(RA), P2(RA), P3",
+  "2": "THRESHOLD-ONLY SUFFICIENT: P1(RT), P2(RT)",
+  "3": "ROBUST FIXED SUFFICIENT: some m in {RF, DRO-F, AN}: P1(m), P2(m), P4(m) or P5(m)",
+  "4": "PARTIAL: P1(m) for some fused m or P3",
+  "5": "NOT FEASIBLE (within the tested methods, detectors, grids and data; not a proof of impossibility)",
+  "qualifiers": "P7/P8 failing -> no claim of reliable calibration/uncertainty; every verdict exploratory (development data)"
+ },
+ "version": "aawf_f2_v1"
+}

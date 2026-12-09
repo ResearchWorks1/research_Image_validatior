@@ -1,0 +1,136 @@
+{
+ "aes": {
+  "access": "SD3.5 / FLUX gated: licence + HF_TOKEN in Colab Secrets only",
+  "bank_training": [
+   "sdxl_vae",
+   "pixart_sigma_vae",
+   "sd35_medium_vae"
+  ],
+  "held_out": "flux1_vae (FLUX transfer: never in the bank; separate diagnostic only)",
+  "passes": "one encode/decode, no denoising",
+  "precision": "fp32"
+ },
+ "approved_by_user": "2026-11-26 (design v1 + final corrections; frozen spec = design sec. 10)",
+ "criteria": {
+  "B1": {
+   "gens": [
+    "pixart_sigma_512",
+    "sd35_medium"
+   ],
+   "max_fpr": 0.1,
+   "min_auc": 0.75,
+   "min_ci_lower": 0.65,
+   "min_tpr": 0.4
+  },
+  "B2": {
+   "max_fpr_increase": 0.1,
+   "min_auc": 0.7,
+   "min_ci_lower": 0.6,
+   "sigmas": [
+    0.4,
+    0.8
+   ]
+  },
+  "B3": {
+   "conditions": [
+    "jpeg60",
+    "jpeg80",
+    "down0.5",
+    "down0.75"
+   ],
+   "max_fpr_increase": 0.1,
+   "min_auc": 0.65,
+   "min_ci_lower": 0.55
+  },
+  "B4": {
+   "min_auc": 0.7,
+   "qualifying": true
+  },
+  "B5": {
+   "max_abs_spearman": 0.5,
+   "qualifying": true
+  }
+ },
+ "data": {
+  "C": "28 validation photos: exploratory second look",
+  "E": "TGIF sd2 exploratory maps; sdxl-fr / ps-sp excluded",
+  "S": "119 training photos (development data)",
+  "T": "28 test candidates untouched",
+  "X": "55 FLUX: exploratory",
+  "reserved": [
+   "blur >= 1.0",
+   "webp",
+   "social chains"
+  ]
+ },
+ "distance": "LPIPS layer-2 VGG16 (lpips package, pinned) on the full native image (padded to x8, padding excluded) + 32x32 patch means",
+ "erratum": {
+  "approved_by_user": "2026-11-27, option (b): pre-execution erratum",
+  "caveats": [
+   "the more conservative threshold may reduce recall (TPR at tau); the B1 TPR >= 0.40 requirement is unchanged",
+   "alpha 0.05 does NOT guarantee an evaluation FPR <= 0.10: the observed FPR is a binomial count on about 73 photos and can still exceed the limit",
+   "a perfect AUC does not guarantee threshold-level performance: TPR and FPR at tau depend on the threshold estimate and the sample"
+  ],
+  "changes": [
+   "primary training-threshold FPR target alpha 0.10 -> 0.05",
+   "the original alpha 0.10 operating point is retained as a secondary diagnostic comparison",
+   "finite-sample quantile and tie handling specified explicitly (rule unchanged); empty training set refused",
+   "all thresholds fitted on training data only: C and X use thresholds fixed from S before the freeze (v1 code cross-fitted them within C / X)",
+   "exact FP counts and Wilson 95% intervals reported for every threshold metric"
+  ],
+  "id": "R3-D10b-E1",
+  "justification": "With the rule tau = nextafter(s_(k+1)), k = floor(alpha n), the probability that a new exchangeable authentic score is flagged is (k+1)/(n+1) (conformal rank argument, continuous scores), e.g. 10/96 = 0.104 for alpha 0.10 and n = 95 training-fold photos, i.e. slightly ABOVE the B1 evaluation limit of 0.10. With about 73 evaluated photos the observed held-out FPR then exceeds 0.10 in roughly half of all runs even for a perfectly separating detector (laptop planted-data check: AUC 1.0 failed the FPR clause in 3 of 6 seeds), so the B1 FPR clause measured sampling noise rather than the detector. Fitting the operating point at alpha 0.05 (expected held-out FPR about (floor(0.05 n)+1)/(n+1) = 5/96 = 0.052) leaves a margin below the unchanged 0.10 limit. Null-detector check (continuous authentic scores, 119 photos, 73 evaluated, the actual cross-fit folds, 4,000 simulations): P(observed FPR > 0.10) = 0.53 at alpha 0.10 vs 0.002 at alpha 0.05 (binomial approximation 0.50 vs 0.036).",
+  "pre_execution_statement": "Made before any real R3-D10-b result existed: no real-VAE or real-LPIPS score, no Colab run and no R3-D10-b store (phase2_store/r3d10b_aeroblade*) exist; laptop runs used SIMULATED stand-in decoders on 30 training photos and pseudo-validation only, and never accessed validation, FLUX or TGIF scores for this experiment.",
+  "supersedes_config_sha256": "cbdceb600f57aaadda091093de19a8e9cdde74f48e842a9386b2bf2fb7e9ae90",
+  "unchanged": "B1 evaluation FPR limit 0.10; every AUC, CI-lower, TPR, FPR-increase, B4, B5 criterion; Holm Q1-Q4; verdict rules; data; decoder banks; scores; statistics"
+ },
+ "experiment": "R3-D10-b AEROBLADE-style reconstruction-distance investigation (supporting)",
+ "images": {
+  "circularity": "V_j vs A1 with AE j sanity only",
+  "equal_blur": "sigma in {0.4, 0.8}, identical for both classes, then E1 (processing control, NOT proof of smoothness independence)",
+  "f1_matched": "A and F under the AAWF-F1 conditions for the CLIP/DINOv2 comparison",
+  "persistence": "reconstructions in memory only; no persistent dataset images",
+  "primary": "A1 vs F_e1 (matched E1 history)",
+  "robustness": [
+   "jpeg60",
+   "jpeg80",
+   "down0.5",
+   "down0.75"
+  ],
+  "sdxl": "reported separately (downscaled F2), F_native diagnostic"
+ },
+ "scores": {
+  "attribution": "argmin",
+  "individual": "every AE reported",
+  "own": "diagnostic only",
+  "s_cross": "-min over bank minus own decoder of the photo's generator; identical bank for both classes (experimental generality test, primary)",
+  "s_deploy": "-min over the full training bank for every image (deployable; known-decoder-family on S; genuine unknown-generator on FLUX)"
+ },
+ "statistics": {
+  "bootstrap": "photo-level B 2000 seed 0 percentile",
+  "holm": "over 4, alpha 0.05",
+  "hypotheses": {
+   "Q1": "B1 AUC > 0.5",
+   "Q2": "equal blur 0.8 AUC > 0.5",
+   "Q3": "jpeg60 AUC > 0.5",
+   "Q4": "FLUX s_deploy AUC > 0.5"
+  }
+ },
+ "status": "EXPLORATORY; design-frozen; not integrated into AAWF until complementary usefulness is demonstrated in a separate approved design",
+ "threshold": {
+  "C_X": "C (validation second look) and X (FLUX) are scored with tau fitted on ALL S clean A1 authentic scores of the same score type (s_cross / s_deploy / individual AE), computed and stored in S_results.json before the write-once freeze; C and X scores are never used to fit any threshold. The FLUX-AE diagnostic has no training scores, so it reports AUC only (no threshold metrics).",
+  "S": "grouped 5-fold cross-fit on S (folds = rank of sha256('r3d10b|tau|'+group) mod 5): each held-out fold is scored with tau fitted on the other four folds",
+  "fpr_increase": "FPR(authentic under the condition) - FPR(clean authentic), both at the same (primary) tau",
+  "primary": "alpha = 0.05 (erratum E1). Operating point fitted on TRAINING (S) clean A1 authentic scores only.",
+  "reporting": "every threshold metric reports exact FP / TN / TP / FN counts, FPR and TPR with Wilson 95% intervals, the alpha and the tau rule used",
+  "rule": "finite-sample upper-quantile rule: sort the n finite training authentic scores in descending order s_(1) >= ... >= s_(n); k = floor(alpha * n); tau = nextafter(s_(k+1), +inf); an image is flagged AI iff its score >= tau. At most k training authentic images are flagged (training FPR <= k/n <= alpha); scores tied with s_(k+1) are never flagged, so ties can only lower the training FPR. k = 0 gives tau just above the maximum (no training authentic image flagged). Non-finite scores are excluded before sorting; an empty training set is refused (error), never a default threshold.",
+  "secondary_diagnostic": "alpha = 0.10 (the original v1 operating point), same rule, reported for every threshold metric as a diagnostic comparison; never used by any criterion or verdict"
+ },
+ "verdict": {
+  "1": "AEROBLADE-STYLE SUPPORTED (exploratory): B1, B2, B3",
+  "2": "PARTIAL (JPEG/RESIZE-SENSITIVE): B1, B2; B3 fails",
+  "3": "KNOWN-DECODER ONLY: B1 fails with s_cross but s_deploy meets the B1 numbers",
+  "4": "NOT SUPPORTED otherwise"
+ },
+ "version": "r3d10b_v2_erratum1"
+}

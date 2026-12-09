@@ -1,0 +1,187 @@
+{
+ "approved_by_user": "2026-11-25 (design v1 + corrections)",
+ "classifier": {
+  "C_grid": [
+   0.01,
+   0.1,
+   1.0,
+   10.0
+  ],
+  "final": "(view, C) by GroupKFold(5) OOF AUC on all S; refit on all S; one frozen model per (contrast, backbone, seed)",
+  "model": "Pipeline(StandardScaler, LogisticRegression(C, class_weight='balanced', max_iter=5000))",
+  "nested_cv": "outer GroupKFold(5) over S photos; inner GroupKFold(4) on the outer-training photos selects (view, C) by mean inner OOF ROC-AUC on the contrast's own task; ties -> smaller C, then Vg; scaler fitted inside each fit",
+  "primary_TV_backbone": "higher mean (over seeds) nested-OOF AUC of TV (A1 vs V) on S",
+  "views": [
+   "Vg",
+   "Vn"
+  ]
+ },
+ "contrasts": {
+  "TF": "A vs F (F2 baseline)",
+  "TFV": "A, A1 vs F, V (full data, class_weight balanced)",
+  "TFVm": "sample-count matched: per photo either (A1, V) or (A, F) by sha256(group) parity -> 119 + 119",
+  "TV": "A1 vs V (aligned, primary encoding H1)",
+  "TV_H0": "A vs V (diagnostic only)"
+ },
+ "criteria": {
+  "C1": "S, view Vg, H1: probe-10 and probe-R OOF AUC <= 0.65 (reference only), every seed",
+  "C2": "primary TV, C, E-AV (H1): AUC >= 0.75 and 95 % CI lower > 0.55, every seed",
+  "C3": "primary TV, C, E-AF: AUC >= 0.75, CI lower > 0.60, TPR@tau >= 0.40, observed FPR@tau <= 0.10, every seed",
+  "C4": "primary TV, C: ST-A blur0.8 FPR increase <= 0.10 AND <= TF's increase (same backbone), every seed",
+  "C5": "LODO (S): E-AV (H1) AUC >= 0.70 for each held-out decoder (sdxl, pixart, sd35), every seed",
+  "C6": "S: TV nested-OOF AUC under H0 and under H2 >= H1 AUC - 0.10, every seed",
+  "status": "provisional exploratory pilot criteria (approved 2026-11-25)"
+ },
+ "decoders": {
+  "architecture": {
+   "vae_flux": "16ch",
+   "vae_pixart": "4ch",
+   "vae_sd35": "16ch",
+   "vae_sdxl": "4ch"
+  },
+  "equivalence": "resources/vae_equivalence.json: SDXL vs PixArt = DIFFERENT weights (0/248 tensors equal); SD3.5 vs FLUX not tensor-compared (gated), file hashes differ",
+  "families_for_LODO": {
+   "architecture": [
+    "4ch",
+    "16ch"
+   ],
+   "decoder": [
+    "vae_sdxl",
+    "vae_pixart",
+    "vae_sd35"
+   ]
+  },
+  "map": {
+   "flux1_schnell": "vae_flux",
+   "pixart_sigma_512": "vae_pixart",
+   "sd35_medium": "vae_sd35",
+   "sdxl_base_1_0": "vae_sdxl"
+  }
+ },
+ "encoding_conditions": {
+  "H0": "A vs V (as stored: 1 vs 2 JPEG steps)",
+  "H1": "A1 vs V (PRIMARY: 2 vs 2, same tables)",
+  "H2": "A vs Vp (1 vs 1)",
+  "note": "features from decoded pixels only; the same view JPEG step for all"
+ },
+ "evaluation": {
+  "E": "TGIF SD2 exploratory, by mask-area bin (<0.10, 0.10-0.30, >0.30)",
+  "E-AF": "A vs F primary; A1 vs F reported",
+  "E-AV": "H1 (A1 vs V) primary; H0, H2 reported",
+  "FEAT": "Spearman rho(score, hf_ratio / lap_var_log / sat_mean / val_mean) within class (S OOF, C)",
+  "JPEG-H": "S nested OOF of TV under H0 and H2; TV_H0 diagnostic trained on H0, tested on H1/H2",
+  "LODO": "S only: TV with the frozen primary (view, C) trained on two decoders' photos, tested on the third (and by architecture)",
+  "ROB": "C: class-independent blur0.8, jpeg60, down0.75 -> AUC change",
+  "ST-A": "C: authentic A with blur0.8 / down0.5 -> FPR at tau",
+  "ST-F": "C: F with noise2 -> TPR at tau",
+  "X": "FLUX exploratory"
+ },
+ "experiment": "R3-D9 aligned-pair pilot",
+ "features": {
+  "P10": "probe.FEATURES",
+  "PR": "aawf_r3d8 probe-R (16)",
+  "clip": {
+   "repo": "openai/clip-vit-base-patch32",
+   "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+   "vector": "L2-normalised image embedding (processor defaults)"
+  },
+  "dino": {
+   "repo": "facebook/dinov2-small",
+   "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+   "vector": "concat(CLS, mean patch) of last_hidden_state, L2-normalised; Vg: processor defaults (resize 256, crop 224); Vn: do_resize=False, do_center_crop=False (224 input as is)"
+  }
+ },
+ "labels": {
+  "A": "authentic",
+  "A1": "authentic, re-encoded E1 (control)",
+  "F": "fully_ai",
+  "P_fr": "ai_regenerated (TGIF SD2, exploratory)",
+  "P_sp": "ai_spliced (TGIF SD2, exploratory)",
+  "V": "ai_reconstructed PROXY (E1)",
+  "Vp": "ai_reconstructed PROXY (lossless PNG)"
+ },
+ "metrics": [
+  "ROC-AUC",
+  "PR-AUC (average precision; AI positive)",
+  "balanced accuracy at tau",
+  "TPR, FPR at tau with Wilson 95 % CI",
+  "confusion counts TP FN FP TN"
+ ],
+ "partitions": {
+  "C": "validation: 28 photos (10/9/9), opened once after the freeze",
+  "E": "TGIF SD2 sd2-sp/sd2-fr training split, <= 40 photos each, exploratory, separate stage",
+  "S": "training split, training generators: 119 photos (46/39/34)",
+  "T": "testing_candidate: untouched",
+  "X": "FLUX 55 photos, exploratory after the freeze",
+  "excluded": [
+   "VAE rows without eligible F: pixart 373255, sd35 427467, flux 433019",
+   "TGIF sdxl-fr and ps-sp (reserved unseen tests)"
+  ]
+ },
+ "perturbations_before_view": {
+  "blur0.8": "GaussianBlur sigma 0.8",
+  "down0.5": "INTER_AREA x0.5 then INTER_CUBIC back to size",
+  "down0.75": "INTER_AREA x0.75 then INTER_CUBIC back",
+  "jpeg60": "PIL JPEG q60 4:2:0",
+  "noise2": "Gaussian sigma 2 per pixel/channel, rng(seed_of('r3d9noise', sample, seed))",
+  "reserved_not_used": [
+   "blur >= 1.0",
+   "webp",
+   "social_chain"
+  ]
+ },
+ "safeguards": [
+  "a low shortcut-probe AUC does not prove the data are unbiased",
+  "VAE reconstruction (V) is a PROXY class, not fully AI-generated ground truth",
+  "the aligned-pair probe result does not replace the F2 gate",
+  "high CLIP/DINOv2 AUC does not prove robust generalisation",
+  "a PARTIAL verdict failing C3 is not evidence that aligned training can replace F2 training",
+  "R3-D9 evaluates GLOBAL AI detection only: not localisation, not complete reference-aware detection, not ownership"
+ ],
+ "stage0": {
+  "h3_pooled": 0.8345,
+  "tolerance": 0.005,
+  "vae_control_matched": {
+   "pixart_sigma_512": 0.5777,
+   "sd35_medium": 0.477,
+   "sdxl_base_1_0": 0.5736
+  }
+ },
+ "statistics": {
+  "bootstrap": {
+   "B": 2000,
+   "ci": "95 % percentile",
+   "paired": "same resamples for every model on a set",
+   "seed": 0,
+   "unit": "photo (all images of a photo together)"
+  },
+  "holm": "Holm-Bonferroni over {H2, H3, H4}, alpha 0.05",
+  "hypotheses": {
+   "H2": "primary TV, C, E-AV (H1): AUC > 0.5",
+   "H3": "primary TV, C, E-AF: AUC > 0.5",
+   "H4": "primary TV's ST-A (blur0.8) FPR increase < TF's (same backbone), C"
+  },
+  "p_values": "one-sided bootstrap: H2/H3 p = (1 + #{AUC_b <= 0.5}) / (B + 1); H4 p = (1 + #{d_b >= 0}) / (B + 1), d = increase_TV - increase_TF; seeds: p = max over seeds (intersection-union)"
+ },
+ "status": "EXPLORATORY PILOT: no verdict changes CP2, Phase 3, F2 or the 0.65 F2 gate",
+ "threshold": {
+  "note": "28 validation photos cannot establish a population FPR of 5 % (FPR resolution 1/28 = 3.6 %)",
+  "tau": "95th percentile (numpy linear) of NESTED OUT-OF-FOLD S scores of ORIGINAL authentic images A, per frozen (contrast, backbone, seed): the predefined 5 % FPR operating point; never in-sample; locked in freeze.json before any validation data are loaded"
+ },
+ "verdict": {
+  "NOT_SUPPORTED": "C1 or C2 fails",
+  "PARTIAL": "C1 and C2 pass, one or more of C3-C6 fail (all named)",
+  "SUPPORTED": "C1-C6 all pass",
+  "note": "no verdict approves CP2; PARTIAL failing C3 is not evidence that aligned training can replace F2 training"
+ },
+ "version": "r3d9_v1",
+ "views": {
+  "Vg": "probe.matched (square short-side crop -> 512 -> JPEG q U[70,95]); draws from rng(seed_of('r3d9view', group, seed)) fresh per image => identical crop/quality for every image of a photo",
+  "Vn": "native 224x224 crop (no resampling) -> JPEG q U[70,95]; rng(seed_of('r3d9native', group, seed))",
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ }
+}

@@ -1,0 +1,818 @@
+{
+ "approved_by_user": "2026-11-25 (design v1 + corrections 1-12)",
+ "arms": [
+  {
+   "a": [],
+   "family": "baseline",
+   "id": "B0",
+   "kind": "baseline",
+   "n_ops": 0,
+   "p": [],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [
+    {
+     "op": "loader"
+    }
+   ],
+   "family": "existing training loader (reference)",
+   "id": "L0-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "gaussian noise",
+   "id": "N1-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise",
+     "sigma": 1
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "op": "noise",
+     "sigma": 1
+    }
+   ],
+   "family": "gaussian noise",
+   "id": "N1-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "gaussian noise",
+   "id": "N2-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise",
+     "sigma": 2
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "op": "noise",
+     "sigma": 2
+    }
+   ],
+   "family": "gaussian noise",
+   "id": "N2-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "gaussian noise",
+   "id": "N4-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise",
+     "sigma": 4
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "op": "noise",
+     "sigma": 4
+    }
+   ],
+   "family": "gaussian noise",
+   "id": "N4-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "gaussian noise",
+   "id": "N8-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise",
+     "sigma": 8
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "op": "noise",
+     "sigma": 8
+    }
+   ],
+   "family": "gaussian noise",
+   "id": "N8-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "noise-floor normalisation",
+   "id": "NF2-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise_floor",
+     "target": 2
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "noise-floor normalisation",
+   "id": "NF4-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise_floor",
+     "target": 4
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "noise-floor normalisation",
+   "id": "NF6-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "noise_floor",
+     "target": 6
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "gaussian blur",
+   "id": "B0.4-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "blur",
+     "sigma": 0.4
+    }
+   ],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [
+    {
+     "op": "blur",
+     "sigma": 0.4
+    }
+   ],
+   "family": "gaussian blur",
+   "id": "B0.4-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "gaussian blur",
+   "id": "B0.8-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "blur",
+     "sigma": 0.8
+    }
+   ],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [
+    {
+     "op": "blur",
+     "sigma": 0.8
+    }
+   ],
+   "family": "gaussian blur",
+   "id": "B0.8-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "downscale",
+   "id": "D0.75-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "factor": 0.75,
+     "op": "downscale"
+    }
+   ],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [],
+   "family": "downscale",
+   "id": "D0.5-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "factor": 0.5,
+     "op": "downscale"
+    }
+   ],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [],
+   "family": "downscale",
+   "id": "D0.33-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "factor": 0.33,
+     "op": "downscale"
+    }
+   ],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [
+    {
+     "delta": 0.1,
+     "op": "colour_jitter"
+    }
+   ],
+   "family": "colour jitter",
+   "id": "CJ0.1-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "delta": 0.2,
+     "op": "colour_jitter"
+    }
+   ],
+   "family": "colour jitter",
+   "id": "CJ0.2-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "delta": 0.4,
+     "op": "colour_jitter"
+    }
+   ],
+   "family": "colour jitter",
+   "id": "CJ0.4-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "colour normalisation",
+   "id": "CN-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "colour_norm"
+    }
+   ],
+   "seeds": [
+    0
+   ],
+   "stochastic": false
+  },
+  {
+   "a": [],
+   "family": "stronger JPEG",
+   "id": "Q50-70-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "jpeg",
+     "q_hi": 70,
+     "q_lo": 50
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "op": "jpeg",
+     "q_hi": 70,
+     "q_lo": 50
+    }
+   ],
+   "family": "stronger JPEG",
+   "id": "Q50-70-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "stronger JPEG",
+   "id": "Q30-50-P",
+   "kind": "P",
+   "n_ops": 1,
+   "p": [
+    {
+     "op": "jpeg",
+     "q_hi": 50,
+     "q_lo": 30
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "op": "jpeg",
+     "q_hi": 50,
+     "q_lo": 30
+    }
+   ],
+   "family": "stronger JPEG",
+   "id": "Q30-50-A",
+   "kind": "A",
+   "n_ops": 1,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "combination",
+   "id": "K1-P",
+   "kind": "P",
+   "n_ops": 2,
+   "p": [
+    {
+     "factor": 0.5,
+     "op": "downscale"
+    },
+    {
+     "op": "noise_floor",
+     "target": 4
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [],
+   "family": "combination",
+   "id": "K2-P",
+   "kind": "P",
+   "n_ops": 3,
+   "p": [
+    {
+     "factor": 0.5,
+     "op": "downscale"
+    },
+    {
+     "op": "colour_norm"
+    },
+    {
+     "op": "noise_floor",
+     "target": 4
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "delta": 0.2,
+     "op": "colour_jitter"
+    }
+   ],
+   "family": "combination",
+   "id": "K3-PA",
+   "kind": "P+A",
+   "n_ops": 2,
+   "p": [
+    {
+     "op": "noise_floor",
+     "target": 4
+    }
+   ],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  },
+  {
+   "a": [
+    {
+     "delta": 0.2,
+     "op": "colour_jitter"
+    },
+    {
+     "op": "blur",
+     "sigma": 0.4
+    },
+    {
+     "op": "noise",
+     "sigma": 2
+    }
+   ],
+   "family": "combination",
+   "id": "K4-A",
+   "kind": "A",
+   "n_ops": 3,
+   "p": [],
+   "seeds": [
+    0,
+    1,
+    2
+   ],
+   "stochastic": true
+  }
+ ],
+ "choice_rule": "among candidates: highest PSNR (from the mean MSE over treated images, mean over seeds); ties (< 0.01 dB): fewest ops, then arm order",
+ "colour_norm": {
+  "grey_world": true,
+  "lum_mean": 0.45,
+  "lum_std": 0.22,
+  "sat_mean": 0.3
+ },
+ "confirmation_C": {
+  "primary": "probe-10 fitted on S (fit view) and scored on C (score view); 95 % CI over C pairs",
+  "rule": "CONFIRMED: primary point <= 0.65 AND probe-R (fit S, score C) <= 0.65 in every seed; NOT CONFIRMED: some seed's primary 95 % CI lower bound > 0.65; INCONCLUSIVE otherwise. Reported as is; never used to re-choose",
+  "secondary": "within-C out-of-fold AUC; probe-R (fit S, score C); probe-C; per generator (report only)"
+ },
+ "criteria_selection_S": {
+  "A1": "probe-10 pooled AUC <= 0.65 in every seed (approved gate, point estimate)",
+  "A2": "Holm-adjusted one-sided p < 0.05 for AUC reduction vs B0",
+  "A4": "median CLIP image-image cosine (treated vs untreated) >= 0.95 AND mean caption-score change >= -0.01, every seed (provisional pilot criterion, approved 2026-11-25)",
+  "A5": "probe-C AUC >= B0 probe-C AUC - 0.05, every seed (provisional, approved)",
+  "A6": "deployable by construction: P (train + inference) or A (scored on untreated images)",
+  "A7": "per generator: 95 % CI lower bound of probe-10 AUC <= 0.65 for every training generator, every seed (no generator significantly above the gate; a pooled pass may not hide a generator shortcut)",
+  "A8": "local-edit evidence (LEP, AI-edited TGIF): AUC drop <= 0.05 for all images AND for small regions (mask < 10 %), every seed; arms without P ops pass (inference view untouched). PROVISIONAL, added 2026-11-25 for correction 9: you may change or drop it before the Colab run"
+ },
+ "deployment": "a locked P treatment would apply ONLY to the AI-indicator branch's input; localisation, ELA, pHash and ownership-verification branches keep untreated images unless separate evidence supports otherwise",
+ "experiment": "R3-D8 CPU-only shortcut-mitigation investigation",
+ "flux_exploratory": "after the lock: B0 and the locked arm; within-FLUX OOF probe-10 (CI), probe-10 and probe-C fitted on S and scored on FLUX. Never used for any rule",
+ "gate": {
+  "changed": false,
+  "policy": "matched",
+  "probe": "probe-10 (probe.FEATURES), pooled training generators",
+  "threshold": 0.65
+ },
+ "inputs": "F2 = stored E1 JPEG (image_path); A = original COCO source JPEG; rows from manifests/f2_pilot_manifest.jsonl",
+ "lep": {
+  "data": "TGIF training split edited images (run 2 pair rows, class P) with their masks; never testing/validation; never a frozen-test-split group",
+  "diagnostics": "patch noise inconsistency |median sigma(edited) - median sigma(clean)| / median sigma(clean); ELA map correlation; pHash distance (63 bit); SSIM; PSNR",
+  "patches": "16 x 16 grid; label 1 if mask fraction >= 0.5, 0 if 0, else dropped; features LEP_FEATURES minus the image median of each feature (patch inconsistency)",
+  "per_variant": 40,
+  "pipeline": "resize to 512x512 (INTER_AREA down / INTER_CUBIC up; mask nearest), JPEG q ~ U{70..95} (seed_of('lep_jpeg', sample_id)), then the arm's P ops (inference view)",
+  "probe": "same model; GroupKFold(5) by image; OOF AUC; 95 % CI over images (B 2000); small regions = images with mask_area < 0.10",
+  "selection": "per variant: one row per photo (lowest sha256('r3d8|lep|'+sample_id)), first 40 photos in that order",
+  "variants_ai": [
+   "sd2-sp",
+   "sd2-fr",
+   "sdxl-fr"
+  ],
+  "variants_non_ai": [
+   "ps-sp"
+  ]
+ },
+ "lock": "selection_frozen.json written before probe-R, validation or FLUX results are opened; never overwritten with different content",
+ "matched": {
+  "function": "ai_detection_module.data.probe.matched (side 512, JPEG q U[70,95])",
+  "rng": "np.random.default_rng(seed_of('matched', sample_id, 0)) per image (paired across arms)"
+ },
+ "op_definitions": {
+  "blur": "cv2.GaussianBlur(sigma), kernel from sigma",
+  "colour_jitter": "factors b, c, s ~ U[1-d, 1+d]: brightness x b; contrast about mean luminance x c; saturation (blend with grey) x s",
+  "colour_norm": "grey-world per-channel gain; HSV saturation scaled to mean 0.30; then luminance (BT.601) affine to mean 0.45, std 0.22 (last; holds up to clipping)",
+  "downscale": "cv2.resize INTER_AREA to round(w*k) x round(h*k); the model sees the smaller tile",
+  "jpeg": "PIL JPEG re-encode at q ~ U{q_lo..q_hi}, 4:2:0",
+  "loader": "ai_detection_module.data.loader.augment(AugConfig()) (resize 0.5-1.5, JPEG 60-100, blur <= 0.8); always applied (own probabilities)",
+  "noise": "add N(0, sigma) per pixel and channel; round; clip 0..255",
+  "noise_floor": "sigma_add = sqrt(max(target^2 - immerkaer(grey)^2, 0)); add ACHROMATIC N(0, sigma_add) per pixel (same value in R, G, B) so the grey-level noise reaches the target"
+ },
+ "op_order": [
+  "downscale",
+  "colour_norm",
+  "colour_jitter",
+  "blur",
+  "noise_floor",
+  "noise",
+  "jpeg",
+  "loader"
+ ],
+ "op_rng": "P ops: rng(seed_of(arm, seed, sample_id, 'p')); A ops: rng(seed_of(arm, seed, sample_id, 'a'))",
+ "p_augment": 0.5,
+ "partitions": {
+  "C_confirmation": {
+   "expected_pairs": 28,
+   "generators": [
+    "sdxl_base_1_0",
+    "pixart_sigma_512",
+    "sd35_medium"
+   ],
+   "opened": "once, after the lock",
+   "split": "validation"
+  },
+  "S_selection": {
+   "expected_pairs": 119,
+   "generators": [
+    "sdxl_base_1_0",
+    "pixart_sigma_512",
+    "sd35_medium"
+   ],
+   "split": "training"
+  },
+  "T_untouched": {
+   "generators": [
+    "sdxl_base_1_0",
+    "pixart_sigma_512",
+    "sd35_medium"
+   ],
+   "pairs": 28,
+   "split": "testing_candidate",
+   "use": "none"
+  },
+  "X_flux": {
+   "expected_pairs": 55,
+   "generator": "flux1_schnell",
+   "use": "exploratory report after the lock; never in any rule"
+  }
+ },
+ "probe10_features": [
+  "width",
+  "height",
+  "log_pixels",
+  "aspect",
+  "jpeg_grid",
+  "lap_var_log",
+  "hf_ratio",
+  "sat_mean",
+  "val_mean",
+  "val_std"
+ ],
+ "probeC": {
+  "model": "openai/clip-vit-base-patch32",
+  "probe": "L2-normalised image embedding -> StandardScaler + LogisticRegression(max_iter=2000), same CV",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268"
+ },
+ "probeR_definition": "grey float; KV 5x5 SRM residual (/12) std and excess kurtosis at scales 1, 1/2, 1/4 (INTER_AREA); radial power spectrum (r normalised to the corner): log-log slope over r in (0.02, 0.9] (64 bins) and power share in bands [0,.125), [.125,.25), [.25,.5), [.5,1]; Immerkaer noise sigma; Sobel gradient magnitude p50/p90/p99; mean Laplacian std of Cr and Cb",
+ "probeR_features": [
+  "res_std_s1",
+  "res_std_s2",
+  "res_std_s4",
+  "res_kurt_s1",
+  "res_kurt_s2",
+  "res_kurt_s4",
+  "spec_slope",
+  "pow_band_0_0125",
+  "pow_band_0125_025",
+  "pow_band_025_05",
+  "pow_band_05_1",
+  "noise_sigma_immerkaer",
+  "grad_p50",
+  "grad_p90",
+  "grad_p99",
+  "chroma_res_std"
+ ],
+ "reproduction_target": {
+  "per_generator": {
+   "pixart_sigma_512": 0.8555,
+   "sd35_medium": 0.787,
+   "sdxl_base_1_0": 0.9253
+  },
+  "pooled_auc": 0.8345,
+  "role": "reproducibility check only; stops the notebook if not met; never a selection input",
+  "single_feature_auc": {
+   "hf_ratio": 0.8171,
+   "jpeg_grid": 0.5718,
+   "lap_var_log": 0.7624,
+   "sat_mean": 0.5329,
+   "val_mean": 0.5972,
+   "val_std": 0.5216
+  },
+  "source": "run3_validation work_state_cpu.tar reports/f2_shortcuts_pilot.json (H3, Colab)",
+  "tolerance": 0.005
+ },
+ "reserved_heldout_conditions": {
+  "blur_sigma_min": 1.0,
+  "chains": [
+   "social_chain"
+  ],
+  "formats": [
+   "webp"
+  ],
+  "source": "ai_detection_module/data/loader.py AugConfig.held_out (never used in training)"
+ },
+ "seed_of": "int(sha256('r3d8|' + '|'.join(parts))[:16], 16) % 2**63",
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "semantic_metric_population": "images to which the policy applied at least one op (P arms: all; A arms: images whose coin flips applied an op), fit view vs untreated tile; downscaled views are compared after INTER_CUBIC upsampling to the tile size",
+ "statistics": {
+  "bootstrap": {
+   "B": 2000,
+   "paired": "same resamples for every arm of a set",
+   "seed": 0,
+   "unit": "source photo (pair moves together)"
+  },
+  "ci": "95 % percentile",
+  "cv": "GroupKFold(5) by source photo; out-of-fold scores; A arms: fit on fit view, score on score view",
+  "model": "StandardScaler + LogisticRegression(max_iter=2000) (probe._model)",
+  "test_A2": "one-sided paired bootstrap p = (1 + #{AUC_arm - AUC_B0 >= 0}) / (B + 1); stochastic arms: p = max over seeds (intersection-union); Holm-Bonferroni over all non-baseline arms, alpha 0.05"
+ },
+ "status": "EXPLORATORY PILOT: a pass here is NOT decision-grade acceptance; any treatment must be re-confirmed on decision-grade (non-pilot) data after a separate CP2 approval",
+ "version": "r3d8_v1",
+ "veto_after_lock": "probe-R (independent, computed in the same pass but sealed: never read before the lock) pooled AUC <= 0.65 in every seed for the locked arm. A veto ends the investigation with 'no accepted treatment' (no fallback to another arm: that would be tuning on probe-R)"
+}
