@@ -31,6 +31,8 @@ can and cannot be reproduced from this public repository, see
 [`docs/RUNNING_RESEARCH.md`](docs/RUNNING_RESEARCH.md). The synthetic self-test
 and Phase 2 unit tests run from the clone; complete Phase 2 experiments need
 separately approved datasets and generated resources that are not published.
+For a plain-language summary of the research question, findings, and
+limitations, see [`docs/RESEARCH_OVERVIEW.md`](docs/RESEARCH_OVERVIEW.md).
 
 ## Run the self-test (CPU, no downloads)
 ```bash
