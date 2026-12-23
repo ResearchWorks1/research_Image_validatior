@@ -25,8 +25,9 @@ Trains and evaluates the **global AI-image detector** of `ai_detection_module` o
 run on your Windows laptop.
 
 **What the numbers here mean (read before reporting them)**
-* These are the **first real-data numbers** for this module. The local self-test numbers are on
-  synthetic images and must **never** be reported as detection accuracy.
+* The local self-test numbers are on synthetic images and must **never** be reported as detection
+  accuracy. The CIFAKE baseline achieved AUC 0.9956 in-distribution, but its false-positive rate
+  was 93.7% on the held-out SuSy photo sample; it is not a general-purpose detector.
 * CIFAKE has **one generator** (SD 1.4) at **32x32**. The test metrics are *in-distribution*:
   same generator, same resolution, same source dataset. They do **not** show that the detector
   works on other generators, on high-resolution photos, or after social-media processing.
@@ -66,41 +67,26 @@ for m in ['torch', 'transformers', 'sklearn', 'skimage', 'cv2', 'PIL',
 """)
 
 md(r"""
-## 2. Upload the project package
-On your laptop, build the zip with `python tools\make_colab_package.py`, which creates
-`dist\aawf_colab_package.zip`. Then **either**
-* **A.** run this cell and pick the zip when the file chooser appears, **or**
-* **B.** put the zip in Google Drive at `MyDrive/AAWF/aawf_colab_package.zip` and set `USE_DRIVE = True`.
-  Drive also keeps the trained model and a feature cache if the Colab session disconnects.
+## 2. Load the public model source
+This cell clones the model source from the repository's `main` branch. CIFAKE itself is obtained
+separately in the data setup section below; trained weights and research datasets are not included.
 """)
 code(r"""
-USE_DRIVE = False                     # True -> read package from / save results to Google Drive
-DRIVE_DIR = '/content/drive/MyDrive/AAWF'
-
-import os, sys, io, shutil, zipfile
-os.chdir('/content')
-if USE_DRIVE:
-    from google.colab import drive
-    drive.mount('/content/drive')
-    os.makedirs(DRIVE_DIR, exist_ok=True)
-    zbytes = open(f'{DRIVE_DIR}/aawf_colab_package.zip', 'rb').read()
-else:
-    from google.colab import files
-    up = files.upload()               # choose aawf_colab_package.zip
-    zbytes = up[next(iter(up))]
-shutil.rmtree('/content/ai_detection_module', ignore_errors=True)   # no stale copy
-with zipfile.ZipFile(io.BytesIO(zbytes)) as z:
-    z.extractall('/content')
+import os, sys, subprocess, shutil, zipfile
+REPO = '/content/research'
+shutil.rmtree(REPO, ignore_errors=True)
+subprocess.run(['git', 'clone', '--depth', '1',
+                'https://github.com/thanoo120/ResearhNew.git', REPO], check=True)
+os.chdir(REPO)
+sys.path.insert(0, REPO)
 need = ['__init__.py', 'featurize.py', 'model_io.py', 'features_deep.py', 'classifier.py',
         'metrics.py', 'pipeline.py', 'config.py']
-missing = [f for f in need if not os.path.exists(f'/content/ai_detection_module/{f}')]
-assert not missing, f'package incomplete / old zip (missing {missing}). Rebuild with make_colab_package.py'
-if '/content' not in sys.path:
-    sys.path.insert(0, '/content')
+missing = [f for f in need if not os.path.exists(os.path.join(REPO, 'ai_detection_module', f))]
+assert not missing, f'model source incomplete (missing {missing})'
 for k in [k for k in sys.modules if k.startswith('ai_detection_module')]:
     del sys.modules[k]
 import ai_detection_module as adm
-print('package ready:', sorted(os.listdir('/content/ai_detection_module')))
+print('model source ready:', REPO)
 """)
 
 md(r"""
@@ -289,13 +275,11 @@ md(r"""
 ## 7. Extract features (forensic 42-d + CLIP 512-d + DINOv2 384-d)
 This uses the same `featurize.global_features_batch` function that local inference uses, so training
 and inference features are computed identically. The deep features run in GPU batches. The results
-are cached to `features.npz` (and to Drive if `USE_DRIVE`), so a re-run skips this step.
+are cached to `features.npz` in the Colab runtime, so a re-run skips this step while that runtime
+remains active.
 """)
 code(r"""
 cache = f'{OUT_DIR}/features.npz'
-drive_cache = f'{DRIVE_DIR}/{RUN_NAME}_features.npz' if USE_DRIVE else None
-if drive_cache and os.path.exists(drive_cache) and not os.path.exists(cache):
-    shutil.copy(drive_cache, cache)
 if os.path.exists(cache):
     z = np.load(cache, allow_pickle=True)
     assert list(z['tr_ids']) == tr_ids and list(z['te_ids']) == te_ids, 'cache is from a different sample'
@@ -305,7 +289,6 @@ else:
     X_te = featurize.global_features_batch(te_imgs, cfg, deep)
     np.savez_compressed(cache, X_trpool=X_trpool, X_te=X_te,
                         tr_ids=np.array(tr_ids), te_ids=np.array(te_ids))
-    if drive_cache: shutil.copy(cache, drive_cache)
 X_tr, y_tr = X_trpool[SPLITS['train']], tr_y[SPLITS['train']]
 X_val, y_val = X_trpool[SPLITS['val']], tr_y[SPLITS['val']]
 y_te = te_y
@@ -523,8 +506,6 @@ with zipfile.ZipFile(pkg, 'w', zipfile.ZIP_DEFLATED) as z:
                 z.write(full, arcname=os.path.join(RUN_NAME, os.path.relpath(full, OUT_DIR)))
 print('package:', pkg, f'{os.path.getsize(pkg)/1e6:.2f} MB')
 print(json.dumps(summary, indent=1))
-if USE_DRIVE:
-    shutil.copy(pkg, DRIVE_DIR); print('copied to Drive:', DRIVE_DIR)
 from google.colab import files as _f
 _f.download(pkg)
 """)
