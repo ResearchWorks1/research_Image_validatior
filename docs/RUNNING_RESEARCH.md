@@ -58,20 +58,32 @@ the in-distribution AUC was 0.9956, while the SuSy sample false-positive rate
 was 93.7%. Do not interpret the CIFAKE score as evidence of general-purpose
 AI-image detection.
 
-## Understanding the Phase 2 findings
+### Train as a group with Colab
 
-Start with [`reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md`](../reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md),
-then follow its links to the individual experiment validation reports and
-design records. The consolidated report records the frozen verdicts and the
-limitations of the development-data experiments. CP2 and Phase 3 are not
-approved.
+1. Open the [training notebook in Google Colab](https://colab.research.google.com/github/thanoo120/ResearhNew/blob/main/ai_detection_module/Train_AI_Detector_Colab.ipynb)
+   and select a T4 GPU runtime.
+2. Run the notebook cells in order. It clones the public `main` branch, downloads
+   CIFAKE through KaggleHub (a Colab `KAGGLE_API_TOKEN` secret is needed only if
+   Kaggle prompts for credentials), trains, evaluates, and offers the resulting
+   bundle for download.
+3. The default run samples 20,000 training images per class and uses the
+   official test split. Keep the recorded split and evaluation protocol intact
+   when comparing team runs.
+4. Share generated weights or manifests only through the team's approved
+   storage. Do not commit them, datasets, or protected test identifiers to GitHub.
+
+The notebook builder is `tools/build_notebook.py`; after editing it, regenerate
+the notebook before committing. Its source-loading cell clones this repository,
+so collaborators can run the published notebook without a private package ZIP.
+
+## Phase 2 reproducibility
 
 The experiment notebooks and runbooks are retained as research documentation,
 but they are not standalone clone-and-run instructions. Complete runs depend
 on approved datasets, prior run outputs, and generated resource manifests such
 as the frozen split and selection/reference indexes. These assets, model
 weights, and Colab package ZIPs are not published. Some ZIPs built in the
-original research environment include the unreviewed manifests and protected
+original research environment include unreviewed manifests and protected
 test identifiers, so do not upload or redistribute those packages. The
 repository's `.gitignore` excludes generated local resource JSON files to
 reduce accidental publication; it is not a substitute for reviewing staged
