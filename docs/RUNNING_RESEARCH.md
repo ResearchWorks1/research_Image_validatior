@@ -53,7 +53,7 @@ contains the CIFAKE training and evaluation workflow. Obtain CIFAKE from its
 approved source and follow the notebook's data setup. The trained model weights
 are deliberately not in this repository. The reported CIFAKE result and its
 out-of-distribution limitation are documented in
-[`reports/VERIFICATION_cifake_v1.md`](../reports/VERIFICATION_cifake_v1.md):
+[`results/reports/VERIFICATION_cifake_v1.md`](../results/reports/VERIFICATION_cifake_v1.md):
 the in-distribution AUC was 0.9956, while the SuSy sample false-positive rate
 was 93.7%. Do not interpret the CIFAKE score as evidence of general-purpose
 AI-image detection.

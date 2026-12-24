@@ -58,7 +58,7 @@ The record contains **category names only**: no image ids, counts of E members, 
 ## 7. Known, non-protected context (for scoping only)
 
 * **Frozen configuration text:** E = "TGIF SD2 sd2-sp/sd2-fr training split, ≤ 40 photos each" (`experiments/r3d9/aawf_r3d9/resources/config.json`, `experiments/aawf_f1/aawf_f1/resources/config.json`).
-* **A non-protected report** (`reports/AAWF_F2_R3D10B_DELIVERY_REPORT.md` §1) states that the F2 TGIF stage streamed the orig training archive "to reach the `bottle` and `toaster` categories".
+* **A non-protected report** (`results/reports/AAWF_F2_R3D10B_DELIVERY_REPORT.md` §1) states that the F2 TGIF stage streamed the orig training archive "to reach the `bottle` and `toaster` categories".
 * **The local Phase 2 pilot** fetched only the **first category** of each training archive (`data/tgif/_fetchlog/`):
   * sd2-sp: toaster, then bottle;
   * sd2-fr: cat, then handbag.

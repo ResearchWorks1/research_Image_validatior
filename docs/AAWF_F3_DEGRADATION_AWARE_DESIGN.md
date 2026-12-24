@@ -206,7 +206,7 @@ All arms use the same outer folds as F1/F2 (identical sha256 rule and salt), so 
 * **Target and limit.** The target is α_t = **0.05** per condition (ROB05). The evaluation limit for worst-condition FPR is **0.10**.
 * **Why this margin.** The margin absorbs finite-sample and fold-to-fold variability.
   * In the F2 rule simulation, an ideal detector at α_t 0.05 stayed ≤ 0.10 in 100% of replicates.
-  * At α_t 0.10 it did so in only 26–41% (`reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md` §5.2).
+  * At α_t 0.10 it did so in only 26–41% (`results/reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md` §5.2).
 
 ### 5.5 Held-out-family (G6) and held-out-generator (G7) protocols
 

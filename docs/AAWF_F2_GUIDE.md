@@ -11,7 +11,7 @@
 * Unchanged: CP2 and Phase 3 NOT APPROVED; the F2 gate stays 0.65.
 * Design: `docs/AAWF_F2_ROBUST_FUSION_DESIGN.md` (§12 = frozen specification).
 * **Status (2026-11-27): APPROVED for the full Colab CPU run.**
-  - Package sha256 `027a427e3e012ec5d8414704ec6af079af3be10c8b6f24cbce938af34f448703`, unchanged since the laptop verification (`reports/AAWF_F2_R3D10B_DELIVERY_REPORT.md`).
+  - Package sha256 `027a427e3e012ec5d8414704ec6af079af3be10c8b6f24cbce938af34f448703`, unchanged since the laptop verification (`results/reports/AAWF_F2_R3D10B_DELIVERY_REPORT.md`).
   - Start it yourself; it is never started automatically.
 
 ## What you need

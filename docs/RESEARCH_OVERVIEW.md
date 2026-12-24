@@ -59,5 +59,5 @@ not reproduce the research findings. See
 [`RUNNING_RESEARCH.md`](RUNNING_RESEARCH.md) for setup and availability notes.
 
 For detailed evidence, see the
-[Phase 2 consolidated report](../reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md)
-and the [CIFAKE verification report](../reports/VERIFICATION_cifake_v1.md).
+[Phase 2 consolidated report](../results/reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md)
+and the [CIFAKE verification report](../results/reports/VERIFICATION_cifake_v1.md).

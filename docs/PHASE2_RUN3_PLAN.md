@@ -166,7 +166,7 @@ Every reject keeps its full parameters and reason (D3-style quarantine).
 * `data/colab_runs/phase2_run2_clean/` keeps `work/` (as delivered), `reconstructed/` (laptop rebuild, labelled) and `analysis/` (diagnostics).
   A `README.md` and `checksums.sha256` are added; nothing is modified.
 * Drive `phase2_store/run2_clean/` is never written to by run 3, which uses a new RUN_ID.
-* `reports/PHASE2_RUN2_VALIDATION.md` and `phase2_run2_notes.md` stay as they are.
+* `results/reports/PHASE2_RUN2_VALIDATION.md` and `phase2_run2_notes.md` stay as they are.
 
 ---------------------------------------------------------------------------------------------------------------------------------
 ## 4. Task 4: T1 scale, D5, class balance

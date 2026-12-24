@@ -1,5 +1,28 @@
 # AI-Generated / AI-Modified Image Detection Module (Stage 0 for AAWF)
 
+## Repository structure
+
+```text
+project-name/
+├── README.md
+├── docs/
+│   ├── proposal/
+│   ├── interim-report/
+│   ├── final-thesis/
+│   └── presentations/
+├── src/
+│   ├── ai_detection_module/
+│   ├── frontend/
+│   ├── tools/
+│   ├── experiments/
+│   └── colab/
+├── data/
+├── tests/
+├── results/
+├── LICENSE
+└── requirements.txt
+```
+
 Detects whether a suspicious image was **created** or **modified** by generative
 AI, and emits an **AAWF-ready JSON** record. Runs before AAWF ownership
 verification.
@@ -22,7 +45,7 @@ The synthetic self-test numbers are produced by **real computation** but on
 synthetic images that are trivially separable, so they are a **machinery check,
 not a detection result**. CIFAKE results are benchmark-specific and do not
 generalize to real-world photos; see
-[`reports/VERIFICATION_cifake_v1.md`](reports/VERIFICATION_cifake_v1.md).
+[`results/reports/VERIFICATION_cifake_v1.md`](results/reports/VERIFICATION_cifake_v1.md).
 
 ## Start here: setup and reproducibility
 
@@ -36,42 +59,42 @@ limitations, see [`docs/RESEARCH_OVERVIEW.md`](docs/RESEARCH_OVERVIEW.md).
 
 ## Run the self-test (CPU, no downloads)
 ```bash
-.venv\Scripts\python.exe -m ai_detection_module.selftest
+.venv\Scripts\python.exe -m src.ai_detection_module.selftest
 ```
 Trains + evaluates the global and patch classifiers on synthetic data and tests
 blind vs. reference-aware analysis, printing the full metric suite.
 
 ## First deliverable: the Colab notebook
-`ai_detection_module/Train_AI_Detector_Colab.ipynb` — on a T4 it installs deps, verifies CLIP+DINOv2,
+`src/ai_detection_module/Train_AI_Detector_Colab.ipynb` — on a T4 it installs deps, verifies CLIP+DINOv2,
 loads CIFAKE, extracts features, splits train/val/test, trains the global
 detector, reports measured metrics + confusion matrix + FPR, selects a threshold
 for a target FPR (on val), **saves/reloads/re-tests** a portable model bundle, runs
 JPEG/resize/blur robustness, and scaffolds the GenImage unseen-generator test.
 The notebook contains its run instructions; Phase 2 guides are under `docs/`.
-The notebook is generated from `tools/build_notebook.py`; edit that, not the `.ipynb`.
+The notebook is generated from `src/tools/build_notebook.py`; edit that, not the `.ipynb`.
 
 ## Second deliverable: the patch-level AI-edit classifier
-`ai_detection_module/patch_classifier.py` — `PatchAIClassifier` trains on patches labelled from an
+`src/ai_detection_module/patch_classifier.py` — `PatchAIClassifier` trains on patches labelled from an
 edit mask (AI-edited vs. authentic), grouped by source image (leakage-safe), and
 returns a calibrated per-patch AI-likeness grid. The pipeline uses it to (a)
 produce a calibrated heatmap and (b) attribute a reference change region to
 `likely_ai` vs. `likely_non_ai` — the thing v1 could not do.
 
 ## Files
-- `ai_detection_module/config.py` — thresholds and model knobs.
-- `ai_detection_module/features_forensic.py` — global vector + per-patch feature matrix.
-- `ai_detection_module/features_deep.py` — CLIP + DINOv2 global (batched) and per-patch.
-- `ai_detection_module/featurize.py` — the ONE global-feature function used by training and inference.
-- `ai_detection_module/model_io.py` — save/load model bundle (portable JSON weights + model_card.json).
-- `ai_detection_module/predict_local.py` — CLI: score / evaluate new images locally with a trained bundle.
-- `ai_detection_module/alignment.py` — align suspect→original, change map.
-- `ai_detection_module/heatmap.py` — blend cues → heatmap + suspect area.
-- `ai_detection_module/classifier.py` — global AI-likeness classifier (honest untrained status).
-- `ai_detection_module/patch_classifier.py` — trained patch-level AI-edit classifier.
-- `ai_detection_module/metrics.py` — measured metric suite.
-- `ai_detection_module/pipeline.py` — `AIDetectionModule.analyze()` → AAWF JSON.
-- `ai_detection_module/selftest.py` — CPU self-test (trains/evaluates on synthetic data).
-- `ai_detection_module/Train_AI_Detector_Colab.ipynb` — the real-data training notebook.
+- `src/ai_detection_module/config.py` — thresholds and model knobs.
+- `src/ai_detection_module/features_forensic.py` — global vector + per-patch feature matrix.
+- `src/ai_detection_module/features_deep.py` — CLIP + DINOv2 global (batched) and per-patch.
+- `src/ai_detection_module/featurize.py` — the ONE global-feature function used by training and inference.
+- `src/ai_detection_module/model_io.py` — save/load model bundle (portable JSON weights + model_card.json).
+- `src/ai_detection_module/predict_local.py` — CLI: score / evaluate new images locally with a trained bundle.
+- `src/ai_detection_module/alignment.py` — align suspect→original, change map.
+- `src/ai_detection_module/heatmap.py` — blend cues → heatmap + suspect area.
+- `src/ai_detection_module/classifier.py` — global AI-likeness classifier (honest untrained status).
+- `src/ai_detection_module/patch_classifier.py` — trained patch-level AI-edit classifier.
+- `src/ai_detection_module/metrics.py` — measured metric suite.
+- `src/ai_detection_module/pipeline.py` — `AIDetectionModule.analyze()` → AAWF JSON.
+- `src/ai_detection_module/selftest.py` — CPU self-test (trains/evaluates on synthetic data).
+- `src/ai_detection_module/Train_AI_Detector_Colab.ipynb` — the real-data training notebook.
 
 ## AAWF JSON (schema 0.2) — accurate score meanings
 ```json
@@ -93,7 +116,7 @@ produce a calibrated heatmap and (b) attribute a reference change region to
 The CIFAKE v1 model is an in-distribution baseline, not a general-purpose
 detector. Its high CIFAKE score does not transfer to held-out SuSy photos; the
 evaluation and limitations are documented in
-[`reports/VERIFICATION_cifake_v1.md`](reports/VERIFICATION_cifake_v1.md).
+[`results/reports/VERIFICATION_cifake_v1.md`](results/reports/VERIFICATION_cifake_v1.md).
 
 ## Data availability
 

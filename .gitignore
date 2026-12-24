@@ -29,7 +29,8 @@ indicator_v1/outputs/
 indicator_v2/outputs/
 
 # --- private / restricted / generated datasets (keep manifests only, under indicator_v2/datasets/manifests/)
-/data/
+/data/*
+!/data/README.md
 ai_detection_module/data/resources/*.json
 /dist/
 experiments/**/laptop/

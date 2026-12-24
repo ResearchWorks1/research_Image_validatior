@@ -84,7 +84,7 @@
   * **pHash** Hamming distance (63-bit; median, and shares ≤ 4 and ≤ 10);
   * **ELA** map correlation (q 90).
 * **Local-edit evidence, LEP (correction 9):**
-  * **Data:** TGIF **training-split** edited images with masks: sd2-sp, sd2-fr, sdxl-fr and ps-sp. **Errata (2026-11-25): ps-sp is Adobe Firefly (AI), not non-AI; SDXL-fr and PS-sp are reserved for unseen tests by the partial-edit plan. See the errata in reports/PHASE2_R3D8_VALIDATION.md.** 40 photos per variant, one row per photo, fixed hash order. Never testing, validation or a frozen-test-split group.
+  * **Data:** TGIF **training-split** edited images with masks: sd2-sp, sd2-fr, sdxl-fr and ps-sp. **Errata (2026-11-25): ps-sp is Adobe Firefly (AI), not non-AI; SDXL-fr and PS-sp are reserved for unseen tests by the partial-edit plan. See the errata in results/reports/PHASE2_R3D8_VALIDATION.md.** 40 photos per variant, one row per photo, fixed hash order. Never testing, validation or a frozen-test-split group.
   * **Preparation:** each image is resized to 512², JPEG-encoded (q U[70, 95], fixed seed), and given the arm's **P ops** (the inference view).
   * **Patches:** a 16 × 16 grid. Features: Immerkær σ, log Laplacian variance, hf ratio, KV-residual kurtosis, ELA mean. Each feature is centred on the image median, so it measures **patch inconsistency**. Edited = mask fraction ≥ 0.5; clean = 0.
   * **Probe:** logistic, GroupKFold(5) by image, OOF AUC, with a CI over images.

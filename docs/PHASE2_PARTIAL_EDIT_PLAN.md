@@ -7,7 +7,7 @@ Status: **M1-M3 data infrastructure implemented and piloted on real data (see §
 is withdrawn, together with the 987-id restriction; (2) DEFACTO is excluded (licence unknown);
 (3) LaMa is defined as a separate learned-inpainting test category; (4) OpenSDI train is verified;
 (5) the regenerated-pair validation rule was revised; (6) non-AI edits are one per (original, mask, size). Background: CIFAKE v1 is kept as a **baseline only** (external FPR 93.7 %,
-`reports/VERIFICATION_cifake_v1.md`). It is never used as an AI decision-maker.
+`results/reports/VERIFICATION_cifake_v1.md`). It is never used as an AI decision-maker.
 
 ---------------------------------------------------------------------------------------------------
 ## 0. Research question and non-negotiable rules

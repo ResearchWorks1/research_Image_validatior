@@ -101,6 +101,6 @@ A failing check prints `CHECK FAIL <name>`, and the last line is `SCENARIO …: 
 
 During the TGIF orig stream, no file is written for 10–15 min while the tar passes unselected categories. This is normal; do not stop the run.
 
-Details: `reports/AAWF_F2_R3D10B_DELIVERY_REPORT.md`.
+Details: `results/reports/AAWF_F2_R3D10B_DELIVERY_REPORT.md`.
 
 R3-D10-b uses the same approach: `.venv\Scripts\python.exe -u experiments\r3d10b\laptop\run_r3d10b_dryruns.py`, which writes logs to `experiments\r3d10b\laptop\dryrun_logs\`. It takes about 14 min for 4 scenarios.

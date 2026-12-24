@@ -53,7 +53,7 @@
 * **Package:** `experiments/aawf_f3/dist/aawf_f3_package.zip` (69963221…).
 * **Checks:** tests 9/9 PASS; dry run ok, with 10,410 isolation checks and 0 failures.
 * **Fitting:** blocked in code without approval records.
-* **Report:** `reports/AAWF_F3_IMPLEMENTATION_DELIVERY.md`.
+* **Report:** `results/reports/AAWF_F3_IMPLEMENTATION_DELIVERY.md`.
 * **Next decision:** approve the T1/T2 reproduction (fitting) and its environment. S1 stays postponed.
 
 **Update 2026-11-30: T2 environment prepared (checks only, no fitting).** Report: `reports/AAWF_F3_T2_ENVIRONMENT_REPORT.md`.
@@ -87,7 +87,7 @@
 
 | Priority | Item | Status | Document |
 |---|---|---|---|
-| 1 | Consolidated scientific write-up of the six experiments | **done** (v1) | `reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md` |
+| 1 | Consolidated scientific write-up of the six experiments | **done** (v1) | `results/reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md` |
 | 1 | Supervisor summary | **updated** (v1 kept as `_v1`) | `reports/SUPERVISOR_PROGRESS_SUMMARY_2026-11-29.md` |
 | 2 | **AAWF-F3** degradation-aware CLIP/DINOv2 head training (CPU, stored features) | **design v1 for review; not implemented** | `docs/AAWF_F3_DEGRADATION_AWARE_DESIGN.md`; synthetic criteria simulation `data/design_sims/aawf_f3_criteria_sim.*` |
 | 3 | Smoothness-matched dataset pilot (S0 stored data only; S1 T4 generation) | **design-only proposal; no images generated** | `docs/SHORTCUT_SMOOTHNESS_MATCHED_PILOT_PROPOSAL.md` |
@@ -114,12 +114,12 @@
 ## Previous milestone (2026-11-29): Phase 2 detector research results complete
 | ID | Verdict (frozen, reproduced) | Report |
 |---|---|---|
-| R3-D8 | closed, negative (shortcut mitigation) | `reports/PHASE2_R3D8_VALIDATION.md` |
-| R3-D9 | NOT SUPPORTED | `reports/PHASE2_R3D9_VALIDATION.md` |
-| AAWF-F1 | NOT SUPPORTED | `reports/AAWF_F1_VALIDATION.md` |
-| R3-D10-a | TRACE NOT SUPPORTED | `reports/PHASE2_R3D10A_VALIDATION.md` |
-| **AAWF-F2** | **NOT FEASIBLE**: robust thresholds reduce wFPR 0.22 → 0.12; no P1 in all seeds; adaptive unsupported | `reports/AAWF_F2_VALIDATION.md` |
-| **R3-D10-b v2** | **NOT SUPPORTED**: B1 pass; blur/downscale FPR 0.41–0.45; no complementarity | `reports/PHASE2_R3D10B_VALIDATION.md` |
+| R3-D8 | closed, negative (shortcut mitigation) | `results/reports/PHASE2_R3D8_VALIDATION.md` |
+| R3-D9 | NOT SUPPORTED | `results/reports/PHASE2_R3D9_VALIDATION.md` |
+| AAWF-F1 | NOT SUPPORTED | `results/reports/AAWF_F1_VALIDATION.md` |
+| R3-D10-a | TRACE NOT SUPPORTED | `results/reports/PHASE2_R3D10A_VALIDATION.md` |
+| **AAWF-F2** | **NOT FEASIBLE**: robust thresholds reduce wFPR 0.22 → 0.12; no P1 in all seeds; adaptive unsupported | `results/reports/AAWF_F2_VALIDATION.md` |
+| **R3-D10-b v2** | **NOT SUPPORTED**: B1 pass; blur/downscale FPR 0.41–0.45; no complementarity | `results/reports/PHASE2_R3D10B_VALIDATION.md` |
 
 ## Previous milestone (2026-11-27, completed 2026-11-29): two Colab runs, started by the user
 | ID | Status | Run | Package / config | Download after completion |
@@ -154,9 +154,9 @@
 ## Completed evidence (preserved, read-only)
 | Step | Result | Report |
 |---|---|---|
-| Run 3 pilot | F2 gate FAIL 0.8345 (smoothness); LaMa excluded | `reports/PHASE2_RUN3_PILOT_VALIDATION.md` |
-| R3-D8 mitigation | negative: no treatment met the criteria | `reports/PHASE2_R3D8_VALIDATION.md` |
-| R3-D9 aligned pairs | NOT SUPPORTED: frozen features miss the VAE trace. Positive findings: aligned training reduces the blur shortcut; DINOv2 is robust; JPEG history is not a confound; global models fail on spliced edits | `reports/PHASE2_R3D9_VALIDATION.md` |
+| Run 3 pilot | F2 gate FAIL 0.8345 (smoothness); LaMa excluded | `results/reports/PHASE2_RUN3_PILOT_VALIDATION.md` |
+| R3-D8 mitigation | negative: no treatment met the criteria | `results/reports/PHASE2_R3D8_VALIDATION.md` |
+| R3-D9 aligned pairs | NOT SUPPORTED: frozen features miss the VAE trace. Positive findings: aligned training reduces the blur shortcut; DINOv2 is robust; JPEG history is not a confound; global models fail on spliced edits | `results/reports/PHASE2_R3D9_VALIDATION.md` |
 
 ## Stage A results (2026-11-26; completed)
 | Pilot | Verdict | What it established |

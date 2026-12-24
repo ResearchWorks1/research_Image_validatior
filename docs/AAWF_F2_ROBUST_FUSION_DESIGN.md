@@ -14,7 +14,7 @@
 * **The 28 validation photos (C) and FLUX (X)** have been evaluated several times. In F2 they are only reported as labelled exploratory second looks; never used for fitting, selection or tuning.
 * **The 28 test candidates (T)** stay untouched (loader guard). The reserved conditions (blur σ ≥ 1.0, WebP, social chains) stay reserved.
 
-## 1. What F1 established (motivation; from `reports/AAWF_F1_ROOT_CAUSE_ANALYSIS.md`)
+## 1. What F1 established (motivation; from `results/reports/AAWF_F1_ROOT_CAUSE_ANALYSIS.md`)
 | Finding | Status |
 |---|---|
 | CLIP-F2's authentic scores shift +3.0 to +4.4 logits under blur and downscaling; DINOv2's do not move (≤ 0.15) | confirmed, post-hoc |

@@ -11,7 +11,7 @@
 ## 1. Problem and question
 
 * **The confound.** F2 images are smoother than their own source photos. The matched-policy probe separates them at **0.8345 [0.797, 0.871]**, driven by `hf_ratio` and sharpness. SDXL is the strongest case (≥ 0.88 under every R3-D8 treatment).
-* **It affects every detector result.** Every detector trained or evaluated on these data may partly use "less fine detail = AI". That is the common failure mechanism M1 in `reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md` §4.2.
+* **It affects every detector result.** Every detector trained or evaluated on these data may partly use "less fine detail = AI". That is the common failure mechanism M1 in `results/reports/PHASE2_CONSOLIDATED_RESEARCH_REPORT.md` §4.2.
 * **Central open question.** How much of the clean-condition separation (fusion AUC ≈ 0.95) is generator evidence and how much is smoothness?
 * **What has been ruled out.** R3-D8 showed that class-independent *processing* cannot bring the probe to the gate without destroying forensic evidence.
 * **What remains.** Change *which* images are compared, not *what is done* to them.
